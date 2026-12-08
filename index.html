@@ -314,7 +314,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             </h2>
           </div>
 
-          <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-stretch">
             <div class="lg:col-span-8 flex flex-col gap-gutter-md">
               <!-- Experience Card 1 -->
               <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="flex flex-col gap-gutter-sm p-gutter-lg rounded-lg bg-navy-elevated border border-navy-border">
@@ -384,9 +384,9 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                 </div>
               </article>
 
-              <div class="rounded-lg overflow-hidden border border-navy-border bg-navy-surface relative"
-               style="aspect-ratio: 706 / 680; background: radial-gradient(circle at 70% 30%, rgba(0,229,255,0.18), transparent 60%), linear-gradient(160deg, #0d2545 0%, #061226 100%);">
-                <img
+              <div class="rounded-lg overflow-hidden border border-navy-border bg-navy-surface relative flex-1 lg:aspect-auto min-h-[320px]"
+                 style="aspect-ratio: 706 / 680; background: radial-gradient(circle at 70% 30%, rgba(0,229,255,0.18), transparent 60%), linear-gradient(160deg, #0d2545 0%, #061226 100%);">
+               <img
                   src="fotopandu3.png"
                   alt="Foto Pandu Satria"
                   width="706"
