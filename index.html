@@ -117,6 +117,21 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       vertical-align: middle;
     }
   </style>
+  <style>
+    .role-rotator {
+      display: inline-grid;
+    }
+    .role-rotator .role {
+      grid-area: 1 / 1;
+      white-space: nowrap;
+      text-align: center;
+      opacity: 0;
+      transition: opacity 0.5s ease;
+    }
+    .role-rotator .role.is-active {
+      opacity: 1;
+    }
+  </style>
 </head>
 <body class="bg-navy-ground text-dark-on-surface font-body antialiased selection:bg-dark-primary-container selection:text-dark-on-primary-container">
   <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
