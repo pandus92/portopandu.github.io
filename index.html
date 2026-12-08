@@ -203,6 +203,32 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         </div>
       </section>
       
+<style>
+  /* Efek hover kotak kontak */
+  #about .kontak-card {
+    transition: transform .3s ease, border-color .3s ease, background-color .3s ease, box-shadow .3s ease;
+  }
+  #about .kontak-card .kontak-icon {
+    transition: transform .3s ease;
+  }
+  #about .kontak-card .kontak-label {
+    transition: color .3s ease;
+  }
+  #about .kontak-card:hover,
+  #about .kontak-card:focus-visible {
+    transform: translateY(-4px);
+    border-color: #22d3ee;
+    background-color: rgba(34, 211, 238, 0.10);
+    box-shadow: 0 0 22px rgba(34, 211, 238, 0.35);
+  }
+  #about .kontak-card:hover .kontak-icon {
+    transform: scale(1.2);
+  }
+  #about .kontak-card:hover .kontak-label {
+    color: #22d3ee;
+  }
+</style>
+
 <!-- About & Contact Section -->
 <section id="about" class="border-b border-navy-border bg-navy-surface scroll-mt-20 overflow-hidden">
   <div class="max-w-7xl mx-auto px-gutter-lg lg:px-page-margin grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-stretch">
