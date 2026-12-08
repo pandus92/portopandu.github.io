@@ -371,31 +371,39 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
             <!-- Education Column -->
             <div class="lg:col-span-4 flex flex-col gap-gutter-md">
-              <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="flex flex-col gap-gutter-md p-gutter-lg rounded-lg bg-navy-elevated border border-navy-border">
-                <div class="flex items-center justify-between gap-gutter-sm">
-                  <span class="material-symbols-outlined text-headline-md text-cyan-accent" aria-hidden="true">school</span>
-                  <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center px-3 py-1 rounded-full bg-navy-surface border border-navy-border text-cyan-accent">
-                    <span data-design-text-token="label-sm" class="text-label-sm tabular-nums">2017 – 2020</span>
-                  </span>
-                </div>
-                <div class="flex flex-col gap-gutter-xs">
-                  <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-dark-on-surface">SMK KARTIKA XII</h3>
-                  <p data-design-text-token="body-lg" class="text-body-lg text-dark-on-surface-variant">Multimedia</p>
-                </div>
-              </article>
-
-              <div class="rounded-lg overflow-hidden border border-navy-border bg-navy-surface relative flex-1 lg:aspect-auto min-h-[320px]"
-                 style="aspect-ratio: 706 / 680; background: radial-gradient(circle at 70% 30%, rgba(0,229,255,0.18), transparent 60%), linear-gradient(160deg, #0d2545 0%, #061226 100%);">
-               <img
-                  src="fotopandu3.png"
-                  alt="Foto Pandu Satria"
-                  width="706"
-                  height="680"
-                  loading="lazy"
-                  class="absolute inset-0 w-full h-full object-contain object-bottom"
-                  >
-              </div>
+              <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="flex items-center gap-gutter-md p-gutter-md rounded-lg bg-navy-elevated border border-navy-border">
+              <span class="material-symbols-outlined text-headline-md text-cyan-accent shrink-0" aria-hidden="true">school</span>
+            <div class="flex flex-col gap-gutter-xs flex-1 min-w-0">
+              <h3 data-design-text-token="title-md" class="font-headline text-title-md text-dark-on-surface">SMK KARTIKA XII</h3>
+              <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+              <p data-design-text-token="body-lg" class="text-body-lg text-dark-on-surface-variant">Multimedia</p>
+              <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center px-3 py-1 rounded-full bg-navy-surface border border-navy-border text-cyan-accent">
+              <span data-design-text-token="label-sm" class="text-label-sm tabular-nums">2017 – 2020</span>
+              </span>
           </div>
+        </div>
+      </article>
+
+            <div class="photo-card rounded-lg overflow-hidden border border-navy-border bg-navy-surface relative"
+             style="background: radial-gradient(circle at 70% 30%, rgba(0,229,255,0.18), transparent 60%), linear-gradient(160deg, #0d2545 0%, #061226 100%);">
+            <img
+            src="fotopandu3.png"
+            alt="Foto Pandu Satria"
+            width="706"
+            height="680"
+            loading="lazy"
+            class="absolute inset-0 w-full h-full object-contain object-bottom"
+            >
+        </div>
+    </div>
+
+<style>
+  /* Mobile: ikuti rasio foto. Desktop: isi sisa tinggi kolom agar sejajar dengan kolom kiri */
+  .photo-card { aspect-ratio: 706 / 680; }
+  @media (min-width: 1024px) {
+    .photo-card { aspect-ratio: auto; flex: 1 1 0; min-height: 320px; }
+  }
+</style>
         </div>
       </section>
 
