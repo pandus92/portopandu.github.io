@@ -768,6 +768,22 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
   </div>
 
   <script>
+    document.addEventListener('DOMContentLoaded', function () {
+  var roles = document.querySelectorAll('.role-rotator .role');
+  if (!roles.length) return;
+
+  var durations = [3000, 2000, 2000, 2000, 2000, 2000];
+  var current = 0;
+
+  function next() {
+    roles[current].classList.remove('is-active');
+    current = (current + 1) % roles.length;
+    roles[current].classList.add('is-active');
+    setTimeout(next, durations[current]);
+  }
+
+  setTimeout(next, durations[0]);
+});
     // Category Filter Tabs
     const tabs = document.querySelectorAll('.portfolio-tab');
     const cards = document.querySelectorAll('.work-card');
