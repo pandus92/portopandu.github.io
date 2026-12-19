@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Merchandise Mockup Design — Pandu Satria</title>
+
+  <!-- Terapkan tema tersimpan (sama dengan index.html) -->
+  <script>
+    (function () {
+      try { document.documentElement.classList.toggle('dark', localStorage.getItem('theme') !== 'light'); } catch (e) {}
+    })();
+  </script>
+
+  <link href="https://fonts.googleapis.com/css2?family=Mulish:wght@400;600;700;800&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+
+  <style>
+    :root {
+      color-scheme: light;
+      --cyan: 0 131 143; --ground: 246 249 252; --surface: 233 240 246; --elevated: 255 255 255;
+      --border: 207 220 232; --text: 11 29 46; --muted: 74 98 120; --on-cyan: 255 255 255;
+    }
+    html.dark {
+      color-scheme: dark;
+      --cyan: 0 229 255; --ground: 5 17 38; --surface: 8 27 51; --elevated: 13 37 69;
+      --border: 26 58 92; --text: 240 246 250; --muted: 184 206 222; --on-cyan: 0 54 61;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0; min-height: 100vh;
+      background: rgb(var(--ground)); color: rgb(var(--text));
+      font-family: "Instrument Sans", sans-serif; line-height: 1.6;
+      transition: background-color .3s ease, color .3s ease;
+    }
+    .material-symbols-outlined { width: 1em; height: 1em; line-height: 1; overflow: hidden; white-space: nowrap; vertical-align: middle; }
+    .wrap { max-width: 80rem; margin: 0 auto; padding: 0 24px; }
+    @media (min-width: 1024px) { .wrap { padding: 0 32px; } }
+
+    header.top { position: sticky; top: 0; z-index: 40; background: rgb(var(--ground) / .95); border-bottom: 1px solid rgb(var(--border)); }
+    header.top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-top: 14px; padding-bottom: 14px; }
+    .back { display: inline-flex; align-items: center; gap: 8px; color: rgb(var(--text)); text-decoration: none; font-family: Mulish, sans-serif; font-weight: 700; font-size: 18px; }
+    .back:hover { color: rgb(var(--cyan)); }
+    .round-btn {
+      display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; flex: none;
+      border-radius: 9999px; border: 1px solid rgb(var(--border)); background: rgb(var(--elevated)); color: rgb(var(--cyan));
+      cursor: pointer; transition: border-color .15s ease-out, transform .15s ease-out;
+    }
+    .round-btn:hover { border-color: rgb(var(--cyan)); }
+    .round-btn:active { transform: scale(.94); }
+    :focus-visible { outline: 2px solid rgb(var(--cyan)); outline-offset: 2px; }
+
+    .intro { padding: 56px 0 24px; }
+    .intro h1 { margin: 0 0 16px; font-family: Mulish, sans-serif; font-size: clamp(32px, 6vw, 56px); line-height: 1.1; font-weight: 400; letter-spacing: -1px; }
+    .intro h1 strong { display: block; font-weight: 800; color: rgb(var(--cyan)); }
+    .intro p { margin: 0; max-width: 60ch; color: rgb(var(--muted)); font-size: 16px; }
+
+    .rows { display: flex; flex-direction: column; gap: 40px; padding: 24px 0 80px; }
+    .row { display: grid; grid-template-columns: 110px 1fr; align-items: center; gap: 16px; }
+    .row-label { display: flex; align-items: center; gap: 12px; font-size: 20px; font-weight: 500; }
+    .row-label .round-btn.prev { display: none; }
+    .slider { position: relative; min-width: 0; display: flex; align-items: center; gap: 12px; }
+    .track {
+      flex: 1; min-width: 0; display: flex; gap: 16px; overflow-x: auto; padding: 6px 2px;
+      scroll-snap-type: x proximity; scrollbar-width: none; cursor: grab; -webkit-overflow-scrolling: touch;
+    }
+    .track::-webkit-scrollbar { display: none; }
+    .track.dragging { cursor: grabbing; scroll-snap-type: none; scroll-behavior: auto; }
+    .item {
+      flex: none; width: 168px; height: 108px; padding: 0; border: 0; cursor: zoom-in;
+      border-radius: 24px; overflow: hidden; scroll-snap-align: start;
+      background: linear-gradient(145deg, #ffffff 0%, #d9dcde 100%);
+      display: flex; align-items: center; justify-content: center;
+      transition: transform .15s ease-out, box-shadow .15s ease-out;
+    }
+    .item:hover { transform: translateY(-3px); box-shadow: 0 0 0 2px rgb(var(--cyan)); }
+    .item img { width: 100%; height: 100%; object-fit: contain; pointer-events: none; user-select: none; }
+    .item .ph { font-size: 12px; color: #5b6a76; padding: 8px; text-align: center; }
+
+    @media (max-width: 767px) {
+      .row { grid-template-columns: 1fr; gap: 12px; }
+      .row-label { justify-content: space-between; }
+      .slider > .round-btn { display: none; }
+      .item { width: 140px; height: 92px; border-radius: 20px; }
+    }
+
+    #lightbox { position: fixed; inset: 0; z-index: 50; display: none; align-items: center; justify-content: center; padding: 24px; background: rgb(var(--ground) / .92); }
+    #lightbox.open { display: flex; }
+    .lb-card { width: 100%; max-width: 64rem; display: flex; flex-direction: column; gap: 16px; padding: 24px; border-radius: 16px; background: rgb(var(--elevated)); border: 1px solid rgb(var(--border)); }
+    .lb-head { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+    .lb-head h2 { margin: 0; font-family: Mulish, sans-serif; font-size: 20px; }
+    .lb-img { border-radius: 8px; background: linear-gradient(145deg, #fff, #d9dcde); }
+    .lb-img img { display: block; width: 100%; max-height: 70vh; object-fit: contain; margin: 0 auto; }
+
+    @media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important; } }
+  </style>
+</head>
+<body>
+
+  <header class="top">
+    <div class="wrap">
+      <a class="back" href="index.html#work" aria-label="Kembali ke Selected Work">
+        <span class="material-symbols-outlined" aria-hidden="true">arrow_back</span>
+        <span>Pandu Satria</span>
+      </a>
+      <button id="theme-toggle" type="button" class="round-btn" aria-label="Ganti tema">
+        <span id="theme-icon" class="material-symbols-outlined" aria-hidden="true">light_mode</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="intro">
+      <h1><strong>Merchandise</strong>Mockup Design</h1>
+      <p>
+        Below are some collateral merchandise mockup designs I've created for various brands.
+        I pay attention to details like design placement, visual balance, and alignment with the brand's
+        character to ensure the final product looks professional and ready for production.
+      </p>
+    </section>
+
+    <section class="rows" aria-label="Merchandise mockups">
+      <div class="row" data-row="slide1">
+        <div class="row-label"><span>Slide 1</span><button type="button" class="round-btn prev" aria-label="Geser ke kiri"><span class="material-symbols-outlined" aria-hidden="true">chevron_left</span></button></div>
+        <div class="slider">
+          <button type="button" class="round-btn prev" aria-label="Slide 1 geser ke kiri"><span class="material-symbols-outlined" aria-hidden="true">chevron_left</span></button>
+          <div class="track" tabindex="0" aria-label="Slide 1"></div>
+          <button type="button" class="round-btn next" aria-label="Slide 1 geser ke kanan"><span class="material-symbols-outlined" aria-hidden="true">chevron_right</span></button>
+        </div>
+      </div>
+
+      <div class="row" data-row="slide2">
+        <div class="row-label"><span>Slide 2</span></div>
+        <div class="slider">
+          <button type="button" class="round-btn prev" aria-label="Slide 2 geser ke kiri"><span class="material-symbols-outlined" aria-hidden="true">chevron_left</span></button>
+          <div class="track" tabindex="0" aria-label="Slide 2"></div>
+          <button type="button" class="round-btn next" aria-label="Slide 2 geser ke kanan"><span class="material-symbols-outlined" aria-hidden="true">chevron_right</span></button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="lightbox" role="dialog" aria-modal="true" aria-labelledby="lb-title">
+    <div class="lb-card">
+      <div class="lb-head">
+        <h2 id="lb-title">Preview</h2>
+        <button type="button" class="round-btn" id="lb-close" aria-label="Tutup preview"><span class="material-symbols-outlined" aria-hidden="true">close</span></button>
+      </div>
+      <div class="lb-img"><img id="lb-img" alt="" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=="></div>
+    </div>
+  </div>
+
+  <script>
+    // ===== DAFTAR GAMBAR — ganti nama file sesuai gambar Anda; tambah/hapus baris sesuka hati =====
+    var DATA = {
+      slide1: [
+        ['merchandise/s1-01.jpg', 'Gift box hitam'],
+        ['merchandise/s1-02.jpg', 'Tote bag hitam'],
+        ['merchandise/s1-03.jpg', 'Tote bag kanvas'],
+        ['merchandise/s1-04.jpg', 'Tas belanja'],
+        ['merchandise/s1-05.jpg', 'Set tote bag'],
+        ['merchandise/s1-06.jpg', 'Kartu hitam'],
+        ['merchandise/s1-07.jpg', 'Kartu oranye'],
+        ['merchandise/s1-08.jpg', 'Pouch hitam'],
+        ['merchandise/s1-09.jpg', 'Pouch oranye'],
+        ['merchandise/s1-10.jpg', 'Tas ungu']
+      ],
+      slide2: [
+        ['merchandise/s2-01.jpg', 'Tumbler hitam'],
+        ['merchandise/s2-02.jpg', 'Tumbler biru'],
+        ['merchandise/s2-03.jpg', 'Pulpen'],
+        ['merchandise/s2-04.jpg', 'Payung lipat'],
+        ['merchandise/s2-05.jpg', 'Payung'],
+        ['merchandise/s2-06.jpg', 'Notebook oranye'],
+        ['merchandise/s2-07.jpg', 'Notebook hitam'],
+        ['merchandise/s2-08.jpg', 'Gantungan kunci 1'],
+        ['merchandise/s2-09.jpg', 'Gantungan kunci 2'],
+        ['merchandise/s2-10.jpg', 'Kotak Sego Pecel']
+      ]
+    };
+
+    // ===== Lightbox =====
+    var lb = document.getElementById('lightbox'), lbImg = document.getElementById('lb-img'), lbTitle = document.getElementById('lb-title');
+    function openLb(src, title) { lbImg.src = src; lbImg.alt = title; lbTitle.textContent = title; lb.classList.add('open'); }
+    function closeLb() { lb.classList.remove('open'); lbImg.src = 'data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=='; }
+    lb.addEventListener('click', function (e) { if (e.target === lb) closeLb(); });
+    document.getElementById('lb-close').addEventListener('click', closeLb);
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeLb(); });
+
+    // ===== Bangun slider =====
+    document.querySelectorAll('.row').forEach(function (row) {
+      var track = row.querySelector('.track');
+      var moved = false;
+
+      DATA[row.dataset.row].forEach(function (d) {
+        var b = document.createElement('button');
+        b.type = 'button'; b.className = 'item'; b.setAttribute('aria-label', d[1]);
+        var img = new Image();
+        img.src = d[0]; img.alt = d[1]; img.loading = 'lazy'; img.draggable = false;
+        img.onerror = function () { img.remove(); var s = document.createElement('span'); s.className = 'ph'; s.textContent = d[1]; b.appendChild(s); };
+        b.appendChild(img);
+        b.addEventListener('click', function () { if (!moved) openLb(d[0], d[1]); });
+        track.appendChild(b);
+      });
+
+      // Tombol panah (juga yang di samping label pada mobile)
+      function step(dir) { track.scrollBy({ left: dir * track.clientWidth * 0.8, behavior: 'smooth' }); }
+      row.querySelectorAll('.prev').forEach(function (b) { b.addEventListener('click', function () { step(-1); }); });
+      row.querySelectorAll('.next').forEach(function (b) { b.addEventListener('click', function () { step(1); }); });
+
+      // Geser dengan drag mouse (sentuhan sudah native)
+      var down = false, startX = 0, startLeft = 0;
+      track.addEventListener('mousedown', function (e) { down = true; moved = false; startX = e.pageX; startLeft = track.scrollLeft; });
+      window.addEventListener('mousemove', function (e) {
+        if (!down) return;
+        var dx = e.pageX - startX;
+        if (Math.abs(dx) > 5) { moved = true; track.classList.add('dragging'); }
+        track.scrollLeft = startLeft - dx;
+      });
+      window.addEventListener('mouseup', function () {
+        if (!down) return; down = false; track.classList.remove('dragging');
+        setTimeout(function () { moved = false; }, 0);
+      });
+    });
+
+    // Tombol panah kanan untuk mobile (di samping label)
+    if (window.matchMedia('(max-width: 767px)').matches) {
+      document.querySelectorAll('.row-label').forEach(function (l) {
+        var row = l.closest('.row'), track = row.querySelector('.track');
+        var box = document.createElement('div'); box.style.cssText = 'display:flex;gap:8px';
+        [['chevron_left', -1], ['chevron_right', 1]].forEach(function (c) {
+          var b = document.createElement('button'); b.type = 'button'; b.className = 'round-btn';
+          b.setAttribute('aria-label', c[1] < 0 ? 'Geser ke kiri' : 'Geser ke kanan');
+          b.innerHTML = '<span class="material-symbols-outlined" aria-hidden="true">' + c[0] + '</span>';
+          b.addEventListener('click', function () { track.scrollBy({ left: c[1] * track.clientWidth * 0.8, behavior: 'smooth' }); });
+          box.appendChild(b);
+        });
+        l.appendChild(box);
+      });
+    }
+
+    // ===== Toggle tema =====
+    (function () {
+      var root = document.documentElement, btn = document.getElementById('theme-toggle'), icon = document.getElementById('theme-icon');
+      function sync() { icon.textContent = root.classList.contains('dark') ? 'light_mode' : 'dark_mode'; }
+      btn.addEventListener('click', function () {
+        var dark = root.classList.toggle('dark');
+        try { localStorage.setItem('theme', dark ? 'dark' : 'light'); } catch (e) {}
+        sync();
+      });
+      sync();
+    })();
+  </script>
+</body>
+</html>
