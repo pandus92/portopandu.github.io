@@ -1,1010 +1,256 @@
 <!DOCTYPE html>
-<html lang="en" class="dark scroll-smooth">
+<html lang="en" class="dark">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Pandu Satria — Creative Portfolio</title>
+  <title>Merchandise Mockup Design — Pandu Satria</title>
 
-  <!-- Terapkan tema tersimpan SEBELUM render (mencegah layar berkedip). Default: gelap -->
+  <!-- Terapkan tema tersimpan (sama dengan index.html) -->
   <script>
     (function () {
-      try {
-        document.documentElement.classList.toggle('dark', localStorage.getItem('theme') !== 'light');
-      } catch (e) {}
+      try { document.documentElement.classList.toggle('dark', localStorage.getItem('theme') !== 'light'); } catch (e) {}
     })();
   </script>
 
-  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
-globalThis.tailwind = globalThis.tailwind || {};
-globalThis.tailwind.config = {
-  darkMode: 'class',
-  theme: {
-    extend: {
-      colors: {
-        'cyan-accent': '#00E5FF',
-        'navy-ground': '#051126',
-        'navy-surface': '#081B33',
-        'navy-elevated': '#0D2545',
-        'navy-border': '#1A3A5C',
-        'dark-primary': '#C3F5FF',
-        'dark-on-primary': '#00363D',
-        'dark-primary-container': '#00E5FF',
-        'dark-on-primary-container': '#00363D',
-        'dark-secondary': '#98D0DA',
-        'dark-on-secondary': '#00363D',
-        'dark-secondary-container': '#11505A',
-        'dark-on-secondary-container': '#D2F7FF',
-        'dark-tertiary': '#FFEAC0',
-        'dark-on-tertiary': '#3E2E00',
-        'dark-error': '#FFB4AB',
-        'dark-on-error': '#690005',
-        'dark-background': '#051126',
-        'dark-on-background': '#F0F6FA',
-        'dark-surface': '#051126',
-        'dark-surface-dim': '#040D1D',
-        'dark-surface-bright': '#132D4E',
-        'dark-surface-container-lowest': '#030A17',
-        'dark-surface-container-low': '#081B33',
-        'dark-surface-container': '#0D2545',
-        'dark-surface-container-high': '#132F54',
-        'dark-surface-container-highest': '#1A3B66',
-        'dark-on-surface': '#F0F6FA',
-        'dark-surface-variant': '#1A3A5C',
-        'dark-on-surface-variant': '#B8CEDE',
-        'dark-outline': '#6E8BA3',
-        'dark-outline-variant': '#1E4268',
-        'dark-inverse-surface': '#DCE4E5',
-        'dark-inverse-on-surface': '#151D1E',
-        'dark-inverse-primary': '#006875',
-      },
-      borderRadius: {
-        'sm': '4px',
-        'DEFAULT': '8px',
-        'md': '12px',
-        'lg': '16px',
-        'xl': '24px',
-        'full': '9999px',
-      },
-      spacing: {
-        'gutter-xs': '4px',
-        'gutter-sm': '8px',
-        'gutter-md': '16px',
-        'gutter-lg': '24px',
-        'gutter-xl': '32px',
-        'section': '64px',
-        'page-margin': '32px',
-      },
-      fontFamily: {
-        'display': ['"Mulish"', 'sans-serif'],
-        'headline': ['"Mulish"', 'sans-serif'],
-        'title': ['"Instrument Sans"', 'sans-serif'],
-        'body': ['"Instrument Sans"', 'sans-serif'],
-        'label': ['"Instrument Sans"', 'sans-serif'],
-      },
-      fontSize: {
-        'display-xl': ['64px', { lineHeight: '70px', letterSpacing: '-1.5px', fontWeight: '800' }],
-        'display-xl-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '800' }],
-        'display-lg': ['48px', { lineHeight: '54px', letterSpacing: '-1px', fontWeight: '800' }],
-        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '800' }],
-        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
-        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
-        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
-        'headline-sm': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
-        'title-md': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
-        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
-        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
-        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.25px', fontWeight: '600' }],
-        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.5px', fontWeight: '500' }],
-      },
-      transitionDuration: {
-        'state-change': '150ms',
-        'surface-enter': '250ms',
-      },
-      transitionDelay: {
-        'state-change': '0ms',
-        'surface-enter': '0ms',
-      },
-      transitionTimingFunction: {
-        'state-change': 'ease-out',
-        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
-      },
-    },
-  },
-};
-if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
-</script>
-  <link href="https://fonts.googleapis.com/css2?family=Mulish:wght@400;600;700;800&amp;family=Instrument+Sans:wght@400;500;600;700&amp;family=Spline+Sans+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
-  <style>
-    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
-      display: inline-block;
-      width: 1em;
-      height: 1em;
-      line-height: 1 !important;
-      box-sizing: content-box;
-      overflow: hidden;
-      white-space: nowrap;
-      direction: ltr;
-      vertical-align: middle;
-    }
-  </style>
-  <style>
-    .role-rotator { display: inline-grid; }
-    .role-rotator .role {
-      grid-area: 1 / 1;
-      white-space: nowrap;
-      text-align: center;
-      opacity: 0;
-      transition: opacity 0.5s ease;
-    }
-    .role-rotator .role.is-active { opacity: 1; }
-  </style>
+  <link href="https://fonts.googleapis.com/css2?family=Mulish:wght@400;600;700;800&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
 
-  <!-- ===== MODE TERANG / GELAP ===== -->
   <style>
-    /* Variabel warna: terang (default CSS) */
     :root {
       color-scheme: light;
-      --cyan-accent: 0 131 143;
-      --navy-ground: 246 249 252;
-      --navy-surface: 233 240 246;
-      --navy-elevated: 255 255 255;
-      --navy-border: 207 220 232;
-      --dark-primary: 0 104 117;
-      --dark-primary-container: 0 131 143;
-      --dark-on-primary-container: 255 255 255;
-      --dark-on-surface: 11 29 46;
-      --dark-on-surface-variant: 74 98 120;
-      --photo-bg: radial-gradient(circle at 70% 30%, rgba(0,131,143,.15), transparent 60%), linear-gradient(160deg, #E3EEF7 0%, #CFE0EE 100%);
+      --cyan: 0 131 143; --ground: 246 249 252; --surface: 233 240 246; --elevated: 255 255 255;
+      --border: 207 220 232; --text: 11 29 46; --muted: 74 98 120; --on-cyan: 255 255 255;
     }
-    /* Gelap */
     html.dark {
       color-scheme: dark;
-      --cyan-accent: 0 229 255;
-      --navy-ground: 5 17 38;
-      --navy-surface: 8 27 51;
-      --navy-elevated: 13 37 69;
-      --navy-border: 26 58 92;
-      --dark-primary: 195 245 255;
-      --dark-primary-container: 0 229 255;
-      --dark-on-primary-container: 0 54 61;
-      --dark-on-surface: 240 246 250;
-      --dark-on-surface-variant: 184 206 222;
-      --photo-bg: radial-gradient(circle at 70% 30%, rgba(0,229,255,0.18), transparent 60%), linear-gradient(160deg, #0d2545 0%, #061226 100%);
+      --cyan: 0 229 255; --ground: 5 17 38; --surface: 8 27 51; --elevated: 13 37 69;
+      --border: 26 58 92; --text: 240 246 250; --muted: 184 206 222; --on-cyan: 0 54 61;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0; min-height: 100vh;
+      background: rgb(var(--ground)); color: rgb(var(--text));
+      font-family: "Instrument Sans", sans-serif; line-height: 1.6;
+      transition: background-color .3s ease, color .3s ease;
+    }
+    .material-symbols-outlined { width: 1em; height: 1em; line-height: 1; overflow: hidden; white-space: nowrap; vertical-align: middle; }
+    .wrap { max-width: 80rem; margin: 0 auto; padding: 0 24px; }
+    @media (min-width: 1024px) { .wrap { padding: 0 32px; } }
+
+    header.top { position: sticky; top: 0; z-index: 40; background: rgb(var(--ground) / .95); border-bottom: 1px solid rgb(var(--border)); }
+    header.top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-top: 14px; padding-bottom: 14px; }
+    .back { display: inline-flex; align-items: center; gap: 8px; color: rgb(var(--text)); text-decoration: none; font-family: Mulish, sans-serif; font-weight: 700; font-size: 18px; }
+    .back:hover { color: rgb(var(--cyan)); }
+    .round-btn {
+      display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; flex: none;
+      border-radius: 9999px; border: 1px solid rgb(var(--border)); background: rgb(var(--elevated)); color: rgb(var(--cyan));
+      cursor: pointer; transition: border-color .15s ease-out, transform .15s ease-out;
+    }
+    .round-btn:hover { border-color: rgb(var(--cyan)); }
+    .round-btn:active { transform: scale(.94); }
+    :focus-visible { outline: 2px solid rgb(var(--cyan)); outline-offset: 2px; }
+
+    .intro { padding: 56px 0 24px; }
+    .intro h1 { margin: 0 0 16px; font-family: Mulish, sans-serif; font-size: clamp(32px, 6vw, 56px); line-height: 1.1; font-weight: 400; letter-spacing: -1px; }
+    .intro h1 strong { display: block; font-weight: 800; color: rgb(var(--cyan)); }
+    .intro p { margin: 0; max-width: 60ch; color: rgb(var(--muted)); font-size: 16px; }
+
+    .rows { display: flex; flex-direction: column; gap: 40px; padding: 24px 0 80px; }
+    .row { display: grid; grid-template-columns: 110px 1fr; align-items: center; gap: 16px; }
+    .row-label { display: flex; align-items: center; gap: 12px; font-size: 20px; font-weight: 500; }
+    .row-label .round-btn.prev { display: none; }
+    .slider { position: relative; min-width: 0; display: flex; align-items: center; gap: 12px; }
+    .track {
+      flex: 1; min-width: 0; display: flex; gap: 16px; overflow-x: auto; padding: 6px 2px;
+      scroll-snap-type: x proximity; scrollbar-width: none; cursor: grab; -webkit-overflow-scrolling: touch;
+    }
+    .track::-webkit-scrollbar { display: none; }
+    .track.dragging { cursor: grabbing; scroll-snap-type: none; scroll-behavior: auto; }
+    .item {
+      flex: none; width: 168px; height: 108px; padding: 0; border: 0; cursor: zoom-in;
+      border-radius: 24px; overflow: hidden; scroll-snap-align: start;
+      background: linear-gradient(145deg, #ffffff 0%, #d9dcde 100%);
+      display: flex; align-items: center; justify-content: center;
+      transition: transform .15s ease-out, box-shadow .15s ease-out;
+    }
+    .item:hover { transform: translateY(-3px); box-shadow: 0 0 0 2px rgb(var(--cyan)); }
+    .item img { width: 100%; height: 100%; object-fit: contain; pointer-events: none; user-select: none; }
+    .item .ph { font-size: 12px; color: #5b6a76; padding: 8px; text-align: center; }
+
+    @media (max-width: 767px) {
+      .row { grid-template-columns: 1fr; gap: 12px; }
+      .row-label { justify-content: space-between; }
+      .slider > .round-btn { display: none; }
+      .item { width: 140px; height: 92px; border-radius: 20px; }
     }
 
-    /* Timpa class warna Tailwind agar mengikuti variabel */
-    html .bg-navy-ground { background-color: rgb(var(--navy-ground)); }
-    html .bg-navy-surface { background-color: rgb(var(--navy-surface)); }
-    html .bg-navy-elevated { background-color: rgb(var(--navy-elevated)); }
-    html .bg-navy-ground\/95 { background-color: rgb(var(--navy-ground) / .95); }
-    html .bg-navy-ground\/90 { background-color: rgb(var(--navy-ground) / .90); }
-    html .bg-navy-surface\/60 { background-color: rgb(var(--navy-surface) / .60); }
-    html .border-navy-border { border-color: rgb(var(--navy-border)); }
-    html .bg-cyan-accent { background-color: rgb(var(--cyan-accent)); }
-    html .text-cyan-accent { color: rgb(var(--cyan-accent)); }
-    html .text-dark-on-surface { color: rgb(var(--dark-on-surface)); }
-    html .text-dark-on-surface-variant { color: rgb(var(--dark-on-surface-variant)); }
-    html .bg-dark-primary-container { background-color: rgb(var(--dark-primary-container)); }
-    html .text-dark-on-primary-container { color: rgb(var(--dark-on-primary-container)); }
+    #lightbox { position: fixed; inset: 0; z-index: 50; display: none; align-items: center; justify-content: center; padding: 24px; background: rgb(var(--ground) / .92); }
+    #lightbox.open { display: flex; }
+    .lb-card { width: 100%; max-width: 64rem; display: flex; flex-direction: column; gap: 16px; padding: 24px; border-radius: 16px; background: rgb(var(--elevated)); border: 1px solid rgb(var(--border)); }
+    .lb-head { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+    .lb-head h2 { margin: 0; font-family: Mulish, sans-serif; font-size: 20px; }
+    .lb-img { border-radius: 8px; background: linear-gradient(145deg, #fff, #d9dcde); }
+    .lb-img img { display: block; width: 100%; max-height: 70vh; object-fit: contain; margin: 0 auto; }
 
-    html .hover\:bg-dark-primary:hover { background-color: rgb(var(--dark-primary)); }
-    html .hover\:text-dark-primary:hover { color: rgb(var(--dark-primary)); }
-    html .hover\:text-cyan-accent:hover { color: rgb(var(--cyan-accent)); }
-    html .hover\:border-cyan-accent:hover { border-color: rgb(var(--cyan-accent)); }
-    html .hover\:text-dark-on-surface:hover { color: rgb(var(--dark-on-surface)); }
-    html .focus-visible\:ring-cyan-accent:focus-visible { --tw-ring-color: rgb(var(--cyan-accent)); }
-
-    html .selection\:bg-dark-primary-container::selection,
-    html .selection\:bg-dark-primary-container *::selection { background-color: rgb(var(--dark-primary-container)); }
-    html .selection\:text-dark-on-primary-container::selection,
-    html .selection\:text-dark-on-primary-container *::selection { color: rgb(var(--dark-on-primary-container)); }
-
-    body, header, section, article, footer {
-      transition: background-color .3s ease, border-color .3s ease, color .3s ease;
-    }
-    .photo-card-bg { background: var(--photo-bg); }
+    @media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important; } }
   </style>
 </head>
-<body class="bg-navy-ground text-dark-on-surface font-body antialiased selection:bg-dark-primary-container selection:text-dark-on-primary-container">
-  <div class="min-h-screen flex flex-col">
+<body>
 
-    <!-- Sticky Header -->
-    <header class="sticky top-0 z-40 bg-navy-ground/95 border-b border-navy-border">
-      <div class="max-w-7xl mx-auto px-gutter-lg lg:px-page-margin py-gutter-md flex items-center justify-between gap-gutter-md">
-        <a href="#hero" class="inline-flex items-center gap-gutter-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-accent rounded">
-          <span role="status" aria-label="Available for opportunities" class="inline-block w-2.5 h-2.5 rounded-full bg-cyan-accent"></span>
-          <span class="font-headline text-headline-sm text-dark-on-surface">Pandu Satria</span>
-        </a>
-
-        <nav aria-label="Primary navigation" class="hidden md:flex items-center gap-gutter-xl">
-          <a href="#about" class="text-label-lg font-label hover:text-cyan-accent transition-colors duration-state-change text-cyan-accent">About</a>
-          <a href="#experience" class="text-label-lg font-label hover:text-cyan-accent transition-colors duration-state-change text-dark-on-surface-variant">Experience</a>
-          <a href="#skills" class="text-label-lg font-label hover:text-cyan-accent transition-colors duration-state-change text-dark-on-surface-variant">Skills</a>
-          <a href="#work" class="text-label-lg font-label hover:text-cyan-accent transition-colors duration-state-change text-dark-on-surface-variant">Selected Work</a>
-        </nav>
-
-        <div class="flex items-center gap-gutter-sm">
-          <!-- Tombol ganti tema -->
-          <button id="theme-toggle" type="button" aria-label="Ganti tema"
-            class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-navy-elevated border border-navy-border text-cyan-accent hover:border-cyan-accent transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-accent">
-            <span id="theme-icon" class="material-symbols-outlined text-title-md" aria-hidden="true">light_mode</span>
-          </button>
-
-          <a href="#contact" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded-full bg-dark-primary-container text-dark-on-primary-container font-label hover:bg-dark-primary active:scale-95 transition-transform duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-accent">
-            <span class="text-label-lg font-label">Get in Touch</span>
-          </a>
-        </div>
-      </div>
-    </header>
-
-    <main class="flex-1">
-
-      <!-- Hero / Cover Section -->
-      <section id="hero" class="border-b border-navy-border bg-navy-ground scroll-mt-20">
-        <div class="max-w-7xl mx-auto px-gutter-lg lg:px-page-margin py-section grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
-          <div class="lg:col-span-6 flex flex-col gap-gutter-lg">
-            <div class="inline-flex items-center gap-gutter-sm self-start">
-              <span role="status" class="inline-flex items-center gap-gutter-xs px-3 py-1 rounded-full bg-navy-surface border border-navy-border text-cyan-accent">
-                <span class="text-label-sm role-rotator">
-                  <span class="role is-active">Senior Graphic Designer</span>
-                  <span class="role">Senior Video Editor</span>
-                  <span class="role">Social Media Specialist</span>
-                  <span class="role">Advertiser</span>
-                  <span class="role">UI/UX Designer</span>
-                  <span class="role">Marcomm</span>
-                </span>
-              </span>
-            </div>
-
-            <div class="flex flex-col gap-gutter-md">
-              <h1 class="font-display text-display-xl-mobile lg:text-display-xl text-dark-on-surface text-balance">
-                Creative <span class="text-cyan-accent">Portfolio</span>
-              </h1>
-              <p class="font-body text-body-lg text-dark-on-surface-variant max-w-prose text-pretty">
-                Visual storytelling, digital advertising, social media campaigns, and web design crafted by <span class="text-dark-on-surface font-semibold">Pandu Satria</span> in South Tangerang.
-              </p>
-            </div>
-
-            <div class="flex flex-wrap items-center gap-gutter-md pt-gutter-sm">
-              <a href="#work" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded-full bg-dark-primary-container text-dark-on-primary-container font-label hover:bg-dark-primary active:scale-95 transition-transform duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-accent">
-                <span class="text-label-lg font-label">Explore Selected Work</span>
-                <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_downward</span>
-              </a>
-            </div>
-          </div>
-
-          <div class="lg:col-span-6">
-            <div class="rounded-lg overflow-hidden border border-navy-border bg-navy-surface">
-              <!-- GANTI src di bawah dengan gambar sampul Anda (base64 asli atau nama file) -->
-              <img src="cover.jpg" alt="Pandu Satria Creative Portfolio Cover" class="w-full h-auto object-cover">
-            </div>
-          </div>
-        </div>
-      </section>
-
-<style>
-  /* Efek hover kotak kontak */
-  #about .kontak-card {
-    transition: transform .3s ease, border-color .3s ease, background-color .3s ease, box-shadow .3s ease;
-  }
-  #about .kontak-card .kontak-icon { transition: transform .3s ease; }
-  #about .kontak-card .kontak-label { transition: color .3s ease; }
-  #about .kontak-card:hover,
-  #about .kontak-card:focus-visible {
-    transform: translateY(-4px);
-    border-color: rgb(var(--cyan-accent));
-    background-color: rgb(var(--cyan-accent) / 0.10);
-    box-shadow: 0 0 22px rgb(var(--cyan-accent) / 0.35);
-  }
-  #about .kontak-card:hover .kontak-icon { transform: scale(1.2); }
-  #about .kontak-card:hover .kontak-label { color: rgb(var(--cyan-accent)); }
-</style>
-
-<!-- About & Contact Section -->
-<section id="about" class="border-b border-navy-border bg-navy-surface scroll-mt-20 overflow-hidden">
-  <div class="max-w-7xl mx-auto px-gutter-lg lg:px-page-margin grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-stretch">
-
-    <!-- KOLOM KIRI -->
-    <div class="lg:col-span-7 flex flex-col justify-center gap-gutter-lg py-section">
-      <div class="flex flex-col gap-gutter-sm">
-        <div class="inline-flex items-center gap-gutter-sm text-cyan-accent">
-          <span class="material-symbols-outlined text-title-md" aria-hidden="true">play_arrow</span>
-          <span class="text-label-sm uppercase">About Me</span>
-        </div>
-        <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-dark-on-surface">Pandu Satria</h2>
-      </div>
-
-      <div class="flex flex-col gap-gutter-md max-w-prose">
-        <p class="font-body text-body-lg text-dark-on-surface-variant text-pretty">
-          Hello, my name is Pandu Satria. I am a Graphic Designer, Video Editor, and Advertiser. I also have experience in marketing communications and digital marketing.
-        </p>
-        <p class="font-body text-body-lg text-dark-on-surface-variant text-pretty">
-          I live in South Tangerang, specifically in the Ciputat area. I enjoy seeking out opportunities to learn, especially in fields I enjoy, to develop my skills. I have a strong sense of responsibility, am highly motivated, always strive to fulfill my obligations, am very loyal, and am a hard worker.
-        </p>
-      </div>
-
-      <!-- Kartu kontak (2 x 2) -->
-      <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
-        <a href="mailto:pandus870@gmail.com" class="kontak-card flex items-center gap-gutter-md rounded-2xl border border-navy-border bg-navy-surface/60 px-5 py-4">
-          <span class="kontak-icon material-symbols-outlined text-cyan-accent" aria-hidden="true">mail</span>
-          <span class="flex flex-col">
-            <span class="kontak-label text-label-sm text-dark-on-surface-variant">Email</span>
-            <span class="font-semibold text-dark-on-surface">pandus870@gmail.com</span>
-          </span>
-        </a>
-
-        <a href="https://wa.me/6289505651184" class="kontak-card flex items-center gap-gutter-md rounded-2xl border border-navy-border bg-navy-surface/60 px-5 py-4">
-          <span class="kontak-icon material-symbols-outlined text-cyan-accent" aria-hidden="true">call</span>
-          <span class="flex flex-col">
-            <span class="kontak-label text-label-sm text-dark-on-surface-variant">WhatsApp / Phone</span>
-            <span class="font-semibold text-dark-on-surface">089505651184</span>
-          </span>
-        </a>
-
-        <a href="https://instagram.com/Pandustr01" class="kontak-card flex items-center gap-gutter-md rounded-2xl border border-navy-border bg-navy-surface/60 px-5 py-4">
-          <span class="kontak-icon material-symbols-outlined text-cyan-accent" aria-hidden="true">photo_camera</span>
-          <span class="flex flex-col">
-            <span class="kontak-label text-label-sm text-dark-on-surface-variant">Instagram</span>
-            <span class="font-semibold text-dark-on-surface">@Pandustr01</span>
-          </span>
-        </a>
-
-        <a href="https://tiktok.com/@pandusatria.01" class="kontak-card flex items-center gap-gutter-md rounded-2xl border border-navy-border bg-navy-surface/60 px-5 py-4">
-          <span class="kontak-icon material-symbols-outlined text-cyan-accent" aria-hidden="true">music_note</span>
-          <span class="flex flex-col">
-            <span class="kontak-label text-label-sm text-dark-on-surface-variant">TikTok</span>
-            <span class="font-semibold text-dark-on-surface">@pandusatria.01</span>
-          </span>
-        </a>
-      </div>
+  <header class="top">
+    <div class="wrap">
+      <a class="back" href="index.html#work" aria-label="Kembali ke Selected Work">
+        <span class="material-symbols-outlined" aria-hidden="true">arrow_back</span>
+        <span>Pandu Satria</span>
+      </a>
+      <button id="theme-toggle" type="button" class="round-btn" aria-label="Ganti tema">
+        <span id="theme-icon" class="material-symbols-outlined" aria-hidden="true">light_mode</span>
+      </button>
     </div>
+  </header>
 
-    <!-- KOLOM KANAN: foto menempel di dasar section -->
-    <div class="lg:col-span-5 flex items-end justify-center">
-      <img
-        src="fotopandu2.png"
-        alt="Pandu Satria"
-        class="block w-full max-w-[380px] sm:max-w-[480px] lg:max-w-[620px] h-auto lg:scale-[1.4] origin-bottom"
-        loading="lazy">
-    </div>
-  </div>
-</section>
+  <main class="wrap">
+    <section class="intro">
+      <h1><strong>Merchandise</strong>Mockup Design</h1>
+      <p>
+        Below are some collateral merchandise mockup designs I've created for various brands.
+        I pay attention to details like design placement, visual balance, and alignment with the brand's
+        character to ensure the final product looks professional and ready for production.
+      </p>
+    </section>
 
-      <!-- Experience & Education Section -->
-      <section id="experience" class="border-b border-navy-border bg-navy-ground scroll-mt-20">
-        <div class="max-w-7xl mx-auto px-gutter-lg lg:px-page-margin py-section flex flex-col gap-gutter-xl">
-          <div class="flex flex-col gap-gutter-sm">
-            <div class="inline-flex items-center gap-gutter-sm text-cyan-accent">
-              <span class="material-symbols-outlined text-title-md" aria-hidden="true">play_arrow</span>
-              <span class="text-label-sm uppercase">Career &amp; Background</span>
-            </div>
-            <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-dark-on-surface">
-              Experience &amp; <span class="text-cyan-accent">Education</span>
-            </h2>
-          </div>
-
-          <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-stretch">
-            <div class="lg:col-span-8 flex flex-col gap-gutter-md">
-              <!-- Experience Card 1 -->
-              <article class="flex flex-col gap-gutter-sm p-gutter-lg rounded-lg bg-navy-elevated border border-navy-border">
-                <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
-                  <h3 class="font-headline text-headline-sm text-dark-on-surface">PT Sumber Data Indonesia</h3>
-                  <span role="status" class="inline-flex items-center px-3 py-1 rounded-full bg-navy-surface border border-navy-border text-cyan-accent">
-                    <span class="text-label-sm tabular-nums">2023 – 2027</span>
-                  </span>
-                </div>
-                <div class="flex flex-wrap items-center justify-between gap-gutter-sm pt-gutter-xs border-t border-navy-border">
-                  <span class="text-title-md text-dark-on-surface">Graphic Designer / Marcomm</span>
-                  <span class="text-label-sm text-dark-on-surface-variant">September 2023 – April 2027</span>
-                </div>
-              </article>
-
-              <!-- Experience Card 2 -->
-              <article class="flex flex-col gap-gutter-md p-gutter-lg rounded-lg bg-navy-elevated border border-navy-border">
-                <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
-                  <h3 class="font-headline text-headline-sm text-dark-on-surface">PT Akses Education Centre</h3>
-                  <span role="status" class="inline-flex items-center px-3 py-1 rounded-full bg-navy-surface border border-navy-border text-cyan-accent">
-                    <span class="text-label-sm tabular-nums">2021 – 2023</span>
-                  </span>
-                </div>
-                <div class="flex flex-col gap-gutter-sm pt-gutter-xs border-t border-navy-border">
-                  <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
-                    <span class="text-body-lg text-dark-on-surface">Plt. Chief Marketing Officer</span>
-                    <span class="text-label-sm text-dark-on-surface-variant">Januari 2023 – Agustus 2023</span>
-                  </div>
-                  <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
-                    <span class="text-body-lg text-dark-on-surface">Head Division Publikasi</span>
-                    <span class="text-label-sm text-dark-on-surface-variant">November 2021 – Desember 2022</span>
-                  </div>
-                  <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
-                    <span class="text-body-lg text-dark-on-surface">Graphic Designer / Publikasi</span>
-                    <span class="text-label-sm text-dark-on-surface-variant">Januari 2021 – Oktober 2021</span>
-                  </div>
-                </div>
-              </article>
-
-              <!-- Experience Card 3 -->
-              <article class="flex flex-col gap-gutter-sm p-gutter-lg rounded-lg bg-navy-elevated border border-navy-border">
-                <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
-                  <h3 class="font-headline text-headline-sm text-dark-on-surface">Kelurahan Ulujami</h3>
-                  <span role="status" class="inline-flex items-center px-3 py-1 rounded-full bg-navy-surface border border-navy-border text-cyan-accent">
-                    <span class="text-label-sm tabular-nums">2019 – 2020</span>
-                  </span>
-                </div>
-                <div class="flex flex-wrap items-center justify-between gap-gutter-sm pt-gutter-xs border-t border-navy-border">
-                  <span class="text-title-md text-dark-on-surface">Admin Data</span>
-                  <span class="text-label-sm text-dark-on-surface-variant">November 2019 – Januari 2020</span>
-                </div>
-              </article>
-            </div>
-
-            <!-- Education Column -->
-            <div class="lg:col-span-4 flex flex-col gap-gutter-md">
-              <article class="flex items-center gap-gutter-md p-gutter-md rounded-lg bg-navy-elevated border border-navy-border">
-                <span class="material-symbols-outlined text-headline-md text-cyan-accent shrink-0" aria-hidden="true">school</span>
-                <div class="flex flex-col gap-gutter-xs flex-1 min-w-0">
-                  <h3 class="font-headline text-title-md text-dark-on-surface">SMK KARTIKA XII</h3>
-                  <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
-                    <p class="text-body-lg text-dark-on-surface-variant">Multimedia</p>
-                    <span role="status" class="inline-flex items-center px-3 py-1 rounded-full bg-navy-surface border border-navy-border text-cyan-accent">
-                      <span class="text-label-sm tabular-nums">2017 – 2020</span>
-                    </span>
-                  </div>
-                </div>
-              </article>
-
-              <div class="photo-card photo-card-bg rounded-lg overflow-hidden border border-navy-border bg-navy-surface relative">
-                <img
-                  src="fotopandu3.png"
-                  alt="Foto Pandu Satria"
-                  width="706"
-                  height="680"
-                  loading="lazy"
-                  class="absolute inset-0 w-full h-full object-contain object-bottom">
-              </div>
-            </div>
-
-<style>
-  /* Mobile: ikuti rasio foto. Desktop: isi sisa tinggi kolom agar sejajar dengan kolom kiri */
-  .photo-card { aspect-ratio: 706 / 680; }
-  @media (min-width: 1024px) {
-    .photo-card { aspect-ratio: auto; flex: 1 1 0; min-height: 320px; }
-  }
-</style>
-          </div>
+    <section class="rows" aria-label="Merchandise mockups">
+      <div class="row" data-row="slide1">
+        <div class="row-label"><span>Slide 1</span><button type="button" class="round-btn prev" aria-label="Geser ke kiri"><span class="material-symbols-outlined" aria-hidden="true">chevron_left</span></button></div>
+        <div class="slider">
+          <button type="button" class="round-btn prev" aria-label="Slide 1 geser ke kiri"><span class="material-symbols-outlined" aria-hidden="true">chevron_left</span></button>
+          <div class="track" tabindex="0" aria-label="Slide 1"></div>
+          <button type="button" class="round-btn next" aria-label="Slide 1 geser ke kanan"><span class="material-symbols-outlined" aria-hidden="true">chevron_right</span></button>
         </div>
-      </section>
-
-      <!-- Software & AI Skills Section -->
-      <section id="skills" class="border-b border-navy-border bg-navy-surface scroll-mt-20">
-        <div class="max-w-7xl mx-auto px-gutter-lg lg:px-page-margin py-section flex flex-col gap-gutter-xl">
-          <div class="flex flex-col gap-gutter-sm">
-            <div class="inline-flex items-center gap-gutter-sm text-cyan-accent">
-              <span class="material-symbols-outlined text-title-md" aria-hidden="true">play_arrow</span>
-              <span class="text-label-sm uppercase">Toolset</span>
-            </div>
-            <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-dark-on-surface">
-              Software <span class="text-cyan-accent">Skills</span>
-            </h2>
-          </div>
-
-          <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
-            <!-- Creative & Marketing Software -->
-            <div class="lg:col-span-8 flex flex-col gap-gutter-md">
-              <h3 class="text-title-md text-dark-on-surface">Creative, Video, Web &amp; Advertising</h3>
-              <div class="grid grid-cols-2 sm:grid-cols-3 gap-gutter-md">
-                <div class="flex items-center gap-gutter-sm p-gutter-md rounded-md bg-navy-elevated border border-navy-border">
-                  <img src="logophotoshop.png" alt="Adobe Photoshop" class="w-6 h-6 object-contain">
-                  <span class="text-label-lg font-label text-dark-on-surface">Adobe Photoshop</span>
-                </div>
-                <div class="flex items-center gap-gutter-sm p-gutter-md rounded-md bg-navy-elevated border border-navy-border">
-                  <img src="logopremiere.png" alt="Adobe Premiere" class="w-6 h-6 object-contain">
-                  <span class="text-label-lg font-label text-dark-on-surface">Adobe Premiere</span>
-                </div>
-                <div class="flex items-center gap-gutter-sm p-gutter-md rounded-md bg-navy-elevated border border-navy-border">
-                  <img src="logoillustrator.png" alt="Adobe Illustrator" class="w-6 h-6 object-contain">
-                  <span class="text-label-lg font-label text-dark-on-surface">Adobe Illustrator</span>
-                </div>
-                <div class="flex items-center gap-gutter-sm p-gutter-md rounded-md bg-navy-elevated border border-navy-border">
-                  <img src="logoaudition.png" alt="Adobe Audition" class="w-6 h-6 object-contain">
-                  <span class="text-label-lg font-label text-dark-on-surface">Adobe Audition</span>
-                </div>
-                <div class="flex items-center gap-gutter-sm p-gutter-md rounded-md bg-navy-elevated border border-navy-border">
-                  <img src="logoaftereffect.png" alt="Adobe After Effect" class="w-6 h-6 object-contain">
-                  <span class="text-label-lg font-label text-dark-on-surface">Adobe After Effect</span>
-                </div>
-                <div class="flex items-center gap-gutter-sm p-gutter-md rounded-md bg-navy-elevated border border-navy-border">
-                  <img src="logogoogleads.png" alt="Google Ads" class="w-6 h-6 object-contain">
-                  <span class="text-label-lg font-label text-dark-on-surface">Google Ads</span>
-                </div>
-                <div class="flex items-center gap-gutter-sm p-gutter-md rounded-md bg-navy-elevated border border-navy-border">
-                  <img src="logocanva.png" alt="Canva" class="w-6 h-6 object-contain">
-                  <span class="text-label-lg font-label text-dark-on-surface">Canva</span>
-                </div>
-                <div class="flex items-center gap-gutter-sm p-gutter-md rounded-md bg-navy-elevated border border-navy-border">
-                  <img src="logocapcut.png" alt="Capcut Pro" class="w-6 h-6 object-contain">
-                  <span class="text-label-lg font-label text-dark-on-surface">Capcut Pro</span>
-                </div>
-                <div class="flex items-center gap-gutter-sm p-gutter-md rounded-md bg-navy-elevated border border-navy-border">
-                  <img src="logowordpress.png" alt="Wordpress" class="w-6 h-6 object-contain">
-                  <span class="text-label-lg font-label text-dark-on-surface">WordPress</span>
-                </div>
-                <div class="flex items-center gap-gutter-sm p-gutter-md rounded-md bg-navy-elevated border border-navy-border">
-                  <img src="logoelementor.png" alt="Elementor" class="w-6 h-6 object-contain">
-                  <span class="text-label-lg font-label text-dark-on-surface">Elementor</span>
-                </div>
-                <div class="flex items-center gap-gutter-sm p-gutter-md rounded-md bg-navy-elevated border border-navy-border">
-                  <img src="logoibis.png" alt="Ibis Paint X" class="w-6 h-6 object-contain">
-                  <span class="text-label-lg font-label text-dark-on-surface">Ibis Paint X</span>
-                </div>
-                <div class="flex items-center gap-gutter-sm p-gutter-md rounded-md bg-navy-elevated border border-navy-border">
-                  <img src="logometa.png" alt="Meta Ads" class="w-6 h-6 object-contain">
-                  <span class="text-label-lg font-label text-dark-on-surface">Meta Ads</span>
-                </div>
-              </div>
-            </div>
-
-            <!-- AI Software -->
-            <div class="lg:col-span-4 flex flex-col gap-gutter-md">
-              <h3 class="text-title-md text-cyan-accent">AI Software</h3>
-              <div class="flex flex-col gap-gutter-sm">
-                <div class="flex items-center justify-between p-gutter-md rounded-md bg-navy-elevated border border-navy-border">
-                  <span class="text-label-lg font-label text-dark-on-surface">Claude Ai</span>
-                  <img src="logoclaude.png" alt="Claude Ai" class="w-6 h-6 object-contain">
-                </div>
-                <div class="flex items-center justify-between p-gutter-md rounded-md bg-navy-elevated border border-navy-border">
-                  <span class="text-label-lg font-label text-dark-on-surface">Gemini AI</span>
-                  <img src="logogemini.png" alt="Gemini Ai" class="w-6 h-6 object-contain">
-                </div>
-                <div class="flex items-center justify-between p-gutter-md rounded-md bg-navy-elevated border border-navy-border">
-                  <span class="text-label-lg font-label text-dark-on-surface">Google Flow</span>
-                  <img src="logogoogleflow.png" alt="Google Flow" class="w-6 h-6 object-contain">
-                </div>
-                <div class="flex items-center justify-between p-gutter-md rounded-md bg-navy-elevated border border-navy-border">
-                  <span class="text-label-lg font-label text-dark-on-surface">Google Stitch</span>
-                  <img src="logostitch.png" alt="Google Stitch" class="w-6 h-6 object-contain">
-                </div>
-                <div class="flex items-center justify-between p-gutter-md rounded-md bg-navy-elevated border border-navy-border">
-                  <span class="text-label-lg font-label text-dark-on-surface">ChatGPT</span>
-                  <img src="logogpt.png" alt="Chat GPT" class="w-6 h-6 object-contain">
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- Selected Work Showcase Section -->
-      <section id="work" class="border-b border-navy-border bg-navy-ground scroll-mt-20">
-        <div class="max-w-7xl mx-auto px-gutter-lg lg:px-page-margin py-section flex flex-col gap-gutter-xl">
-          <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-lg">
-            <div class="flex flex-col gap-gutter-sm">
-              <div class="inline-flex items-center gap-gutter-sm text-cyan-accent">
-                <span class="material-symbols-outlined text-title-md" aria-hidden="true">play_arrow</span>
-                <span class="text-label-sm uppercase">Portfolio Archive</span>
-              </div>
-              <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-dark-on-surface">
-                Selected <span class="text-cyan-accent">Work</span>
-              </h2>
-            </div>
-
-            <!-- Category Filter Tabs -->
-            <div class="self-start md:self-auto">
-              <div role="tablist" aria-label="Portfolio categories" class="inline-flex flex-wrap items-center gap-gutter-xs p-1.5 rounded-full bg-navy-surface border border-navy-border">
-                <button role="tab" id="tab-all" data-filter="all" aria-selected="true" aria-controls="panel-work" tabindex="0" class="portfolio-tab px-gutter-md py-2 rounded-full bg-dark-primary-container text-dark-on-primary-container font-label transition-colors duration-state-change ease-state-change">
-                  <span class="text-label-lg font-label">All (13)</span>
-                </button>
-                <button role="tab" id="tab-video-social" data-filter="video-social" aria-selected="false" aria-controls="panel-work" tabindex="-1" class="portfolio-tab px-gutter-md py-2 rounded-full text-dark-on-surface-variant hover:text-dark-on-surface font-label transition-colors duration-state-change ease-state-change">
-                  <span class="text-label-lg font-label">Video &amp; Social</span>
-                </button>
-                <button role="tab" id="tab-ads-seo" data-filter="ads-seo" aria-selected="false" aria-controls="panel-work" tabindex="-1" class="portfolio-tab px-gutter-md py-2 rounded-full text-dark-on-surface-variant hover:text-dark-on-surface font-label transition-colors duration-state-change ease-state-change">
-                  <span class="text-label-lg font-label">Ads &amp; SEO</span>
-                </button>
-                <button role="tab" id="tab-mockups" data-filter="mockups" aria-selected="false" aria-controls="panel-work" tabindex="-1" class="portfolio-tab px-gutter-md py-2 rounded-full text-dark-on-surface-variant hover:text-dark-on-surface font-label transition-colors duration-state-change ease-state-change">
-                  <span class="text-label-lg font-label">Mockups &amp; Print</span>
-                </button>
-                <button role="tab" id="tab-web-art" data-filter="web-art" aria-selected="false" aria-controls="panel-work" tabindex="-1" class="portfolio-tab px-gutter-md py-2 rounded-full text-dark-on-surface-variant hover:text-dark-on-surface font-label transition-colors duration-state-change ease-state-change">
-                  <span class="text-label-lg font-label">Web &amp; Art</span>
-                </button>
-              </div>
-            </div>
-          </div>
-
-          <!-- Work Grid -->
-          <div role="tabpanel" id="panel-work" aria-labelledby="tab-all" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter-lg items-stretch">
-
-            <!-- 1. TikTok / Reels -->
-            <article data-category="video-social" class="work-card h-full flex flex-col justify-between gap-gutter-md p-gutter-lg rounded-lg bg-navy-elevated border border-navy-border hover:border-cyan-accent transition-colors duration-state-change">
-              <div class="flex flex-col gap-gutter-md">
-                <button type="button" onclick="openLightbox('tiktokreels.jpg', 'Video Content Tiktok & Reels')" class="rounded overflow-hidden bg-navy-surface aspect-[4/3] w-full text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-accent">
-                  <img src="tiktokreels.jpg" alt="Video Content TikTok & Reels">
-                </button>
-                <header class="flex flex-col gap-gutter-xs">
-                  <span class="text-label-sm text-cyan-accent">Short-Form Video</span>
-                  <h3 class="font-headline text-headline-sm text-dark-on-surface">Video Content — TikTok / Reels</h3>
-                </header>
-                <p class="font-body text-body-md text-dark-on-surface-variant text-pretty">
-                  Short-form vertical video production and social edits for TikTok and Instagram Reels.
-                </p>
-              </div>
-              <footer class="pt-gutter-sm border-t border-navy-border flex items-center justify-between gap-gutter-sm">
-                <a href="https://bit.ly/tiktokreelspandu" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-gutter-xs text-label-lg font-label text-cyan-accent hover:text-dark-primary">
-                  <span>bit.ly/tiktokreelspandu</span>
-                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">open_in_new</span>
-                </a>
-              </footer>
-            </article>
-
-            <!-- 2. YouTube -->
-            <article data-category="video-social" class="work-card h-full flex flex-col justify-between gap-gutter-md p-gutter-lg rounded-lg bg-navy-elevated border border-navy-border hover:border-cyan-accent transition-colors duration-state-change">
-              <div class="flex flex-col gap-gutter-md">
-                <button type="button" onclick="openLightbox('videoyoutube.jpg', 'Video Content Youtube')" class="rounded overflow-hidden bg-navy-surface aspect-[4/3] w-full text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-accent">
-                  <img src="videoyoutube.jpg" alt="Video Content YouTube">
-                </button>
-                <header class="flex flex-col gap-gutter-xs">
-                  <span class="text-label-sm text-cyan-accent">Long-Form Video</span>
-                  <h3 class="font-headline text-headline-sm text-dark-on-surface">Video Content — YouTube</h3>
-                </header>
-                <p class="font-body text-body-md text-dark-on-surface-variant">
-                  YouTube channel production, episode editing, thumbnails, and brand storytelling series.
-                </p>
-              </div>
-              <footer class="pt-gutter-sm border-t border-navy-border flex items-center justify-between gap-gutter-sm">
-                <a href="https://bit.ly/videopandu" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-gutter-xs text-label-lg font-label text-cyan-accent hover:text-dark-primary">
-                  <span>bit.ly/videopandu</span>
-                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">open_in_new</span>
-                </a>
-              </footer>
-            </article>
-
-            <!-- 3. Social Media -->
-            <article data-category="video-social" class="work-card h-full flex flex-col gap-gutter-md p-gutter-lg rounded-lg bg-navy-elevated border border-navy-border hover:border-cyan-accent transition-colors duration-state-change">
-              <button type="button" onclick="openLightbox('socialmedia.jpg', 'Social Media')" class="rounded overflow-hidden bg-navy-surface aspect-[4/3] w-full text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-accent">
-                <img src="socialmedia.jpg" alt="Social Media">
-              </button>
-              <header class="flex flex-col gap-gutter-xs">
-                <span class="text-label-sm text-cyan-accent">Instagram &amp; Reels</span>
-                <h3 class="font-headline text-headline-sm text-dark-on-surface">Social Media</h3>
-              </header>
-              <p class="font-body text-body-md text-dark-on-surface-variant">
-                Instagram feed and cover reel designs crafted so each visual carries a distinct story and purpose.
-              </p>
-            </article>
-
-            <!-- 4. Meta Ads -->
-            <article data-category="ads-seo" class="work-card h-full flex flex-col gap-gutter-md p-gutter-lg rounded-lg bg-navy-elevated border border-navy-border hover:border-cyan-accent transition-colors duration-state-change">
-              <button type="button" onclick="openLightbox('metaads.jpg', 'Meta Ads')" class="rounded overflow-hidden bg-navy-surface aspect-[4/3] w-full text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-accent">
-                <img src="metaads.jpg" alt="Meta Ads campaign designs" class="w-full h-full object-cover">
-              </button>
-              <header class="flex flex-col gap-gutter-xs">
-                <span class="text-label-sm text-cyan-accent">Paid Social</span>
-                <h3 class="font-headline text-headline-sm text-dark-on-surface">Meta Ads</h3>
-              </header>
-              <p class="font-body text-body-md text-dark-on-surface-variant">
-                Facebook and Instagram ad campaigns designed to introduce and disseminate products to target buyers.
-              </p>
-            </article>
-
-            <!-- 5. Google Ads -->
-            <article data-category="ads-seo" class="work-card h-full flex flex-col gap-gutter-md p-gutter-lg rounded-lg bg-navy-elevated border border-navy-border hover:border-cyan-accent transition-colors duration-state-change">
-              <button type="button" onclick="openLightbox('googleads.jpg', 'Google Ads')" class="rounded overflow-hidden bg-navy-surface aspect-[4/3] w-full text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-accent">
-                <img src="googleads.jpg" alt="Google Ads">
-              </button>
-              <header class="flex flex-col gap-gutter-xs">
-                <span class="text-label-sm text-cyan-accent">SEM &amp; Display</span>
-                <h3 class="font-headline text-headline-sm text-dark-on-surface">Google Ads</h3>
-              </header>
-              <p class="font-body text-body-md text-dark-on-surface-variant">
-                Search ads targeting high-intent buyers alongside Google Display Network and YouTube ad campaigns.
-              </p>
-            </article>
-
-            <!-- 6. SEO -->
-            <article data-category="ads-seo" class="work-card h-full flex flex-col gap-gutter-md p-gutter-lg rounded-lg bg-navy-elevated border border-navy-border hover:border-cyan-accent transition-colors duration-state-change">
-              <button type="button" onclick="openLightbox('seo.jpg', 'Seo Optimization')" class="rounded overflow-hidden bg-navy-surface aspect-[4/3] w-full text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-accent">
-                <img src="seo.jpg" alt="SEO Optimization">
-              </button>
-              <header class="flex flex-col gap-gutter-xs">
-                <span class="text-label-sm text-cyan-accent">Organic Growth</span>
-                <h3 class="font-headline text-headline-sm text-dark-on-surface">Optimization SEO</h3>
-              </header>
-              <p class="font-body text-body-md text-dark-on-surface-variant">
-                Content optimization, keyword strategy, and search visibility improvements across competitive SERPs.
-              </p>
-            </article>
-
-            <!-- 7. Collateral -->
-            <article data-category="mockups" class="work-card h-full flex flex-col gap-gutter-md p-gutter-lg rounded-lg bg-navy-elevated border border-navy-border hover:border-cyan-accent transition-colors duration-state-change">
-              <button type="button" onclick="openLightbox('collateral.jpg', 'Collateral Design')" class="rounded overflow-hidden bg-navy-surface aspect-[4/3] w-full text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-accent">
-                <img src="collateral.jpg" alt="Collateral Design">
-              </button>
-              <header class="flex flex-col gap-gutter-xs">
-                <span class="text-label-sm text-cyan-accent">Event Media</span>
-                <h3 class="font-headline text-headline-sm text-dark-on-surface">Collateral Mockup Design</h3>
-              </header>
-              <p class="font-body text-body-md text-dark-on-surface-variant">
-                Event booths, tents, feather banners, lanyards, and promotional media built for high visibility.
-              </p>
-            </article>
-
-            <!-- 8. Backdrop -->
-            <article data-category="mockups" class="work-card h-full flex flex-col gap-gutter-md p-gutter-lg rounded-lg bg-navy-elevated border border-navy-border hover:border-cyan-accent transition-colors duration-state-change">
-              <button type="button" onclick="openLightbox('backdrop.jpg', 'Backdrop Design')" class="rounded overflow-hidden bg-navy-surface aspect-[4/3] w-full text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-accent">
-                <img src="backdrop.jpg" alt="Backdrop Design">
-              </button>
-              <header class="flex flex-col gap-gutter-xs">
-                <span class="text-label-sm text-cyan-accent">Stage &amp; Events</span>
-                <h3 class="font-headline text-headline-sm text-dark-on-surface">Backdrop Mockup Design</h3>
-              </header>
-              <p class="font-body text-body-md text-dark-on-surface-variant">
-                Large-scale event backdrops balanced for distance readability, stage composition, and brand identity.
-              </p>
-            </article>
-
-            <!-- 9. Banner -->
-            <article data-category="mockups" class="work-card h-full flex flex-col gap-gutter-md p-gutter-lg rounded-lg bg-navy-elevated border border-navy-border hover:border-cyan-accent transition-colors duration-state-change">
-              <button type="button" onclick="openLightbox('banner.jpg', 'Banner Design')" class="rounded overflow-hidden bg-navy-surface aspect-[4/3] w-full text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-accent">
-                <img src="banner.jpg" alt="Banner Design">
-              </button>
-              <header class="flex flex-col gap-gutter-xs">
-                <span class="text-label-sm text-cyan-accent">Campaign Visuals</span>
-                <h3 class="font-headline text-headline-sm text-dark-on-surface">Banner Design</h3>
-              </header>
-              <p class="font-body text-body-md text-dark-on-surface-variant">
-                Promotional, event, and digital campaign banners crafted for clarity and immediate visual impact.
-              </p>
-            </article>
-
-            <!-- 10. Merchandise -->
-            <article data-category="mockups" class="work-card h-full flex flex-col gap-gutter-md p-gutter-lg rounded-lg bg-navy-elevated border border-navy-border hover:border-cyan-accent transition-colors duration-state-change">
-              <button type="button" onclick="openLightbox('merchandise.jpg', 'Merchandise Design')" class="rounded overflow-hidden bg-navy-surface aspect-[4/3] w-full text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-accent">
-                <img src="merchandise.jpg" alt="Merchandise Design">
-              </button>
-              <header class="flex flex-col gap-gutter-xs">
-                <span class="text-label-sm text-cyan-accent">Brand Goods</span>
-                <h3 class="font-headline text-headline-sm text-dark-on-surface">Merchandise Mockup Design</h3>
-              </header>
-              <p class="font-body text-body-md text-dark-on-surface-variant">
-                Production-ready corporate merchandise mockups including tumblers, notebooks, tote bags, and cards.
-              </p>
-            </article>
-
-            <!-- 11. Clothes -->
-            <article data-category="mockups" class="work-card h-full flex flex-col gap-gutter-md p-gutter-lg rounded-lg bg-navy-elevated border border-navy-border hover:border-cyan-accent transition-colors duration-state-change">
-              <button type="button" onclick="openLightbox('clothes.jpg', 'Mockup Clothes Design')" class="rounded overflow-hidden bg-navy-surface aspect-[4/3] w-full text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-accent">
-                <img src="clothes.jpg" alt="Mockup Clothes Design">
-              </button>
-              <header class="flex flex-col gap-gutter-xs">
-                <span class="text-label-sm text-cyan-accent">Apparel Design</span>
-                <h3 class="font-headline text-headline-sm text-dark-on-surface">Mockup Clothes</h3>
-              </header>
-              <p class="font-body text-body-md text-dark-on-surface-variant">
-                Custom jersey, t-shirt, and polo shirt apparel mockups tailored to event themes and current trends.
-              </p>
-            </article>
-
-            <!-- 12. Illustration -->
-            <article data-category="web-art" class="work-card h-full flex flex-col gap-gutter-md p-gutter-lg rounded-lg bg-navy-elevated border border-navy-border hover:border-cyan-accent transition-colors duration-state-change">
-              <button type="button" onclick="openLightbox('illustration.jpg', 'Illustration')" class="rounded overflow-hidden bg-navy-surface aspect-[4/3] w-full text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-accent">
-                <img src="illustration.jpg" alt="Illustration">
-              </button>
-              <header class="flex flex-col gap-gutter-xs">
-                <span class="text-label-sm text-cyan-accent">Illustration</span>
-                <h3 class="font-headline text-headline-sm text-dark-on-surface">Digital Illustration</h3>
-              </header>
-              <p class="font-body text-body-md text-dark-on-surface-variant">
-                Digital art and stylized character portraits rooted in a lifelong passion for drawing.
-              </p>
-            </article>
-
-            <!-- 13. Web Design -->
-            <article data-category="web-art" class="work-card h-full md:col-span-2 lg:col-span-3 flex flex-col lg:flex-row justify-between gap-gutter-lg p-gutter-lg rounded-lg bg-navy-elevated border border-navy-border hover:border-cyan-accent transition-colors duration-state-change">
-              <button type="button" onclick="openLightbox('web.jpg', 'Web Design')" class="lg:w-1/2 rounded overflow-hidden bg-navy-surface aspect-[16/10] text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-accent">
-                <img src="web.jpg" alt="Web Design">
-              </button>
-              <div class="lg:w-1/2 flex flex-col justify-between gap-gutter-md">
-                <div class="flex flex-col gap-gutter-sm">
-                  <span class="text-label-sm text-cyan-accent">WordPress &amp; Elementor</span>
-                  <h3 class="font-headline text-headline-md text-dark-on-surface">Web Design</h3>
-                  <p class="font-body text-body-lg text-dark-on-surface-variant text-pretty">
-                    Website projects built from initial curiosity with WordPress and Elementor into live client platforms for education and manufacturing.
-                  </p>
-                </div>
-                <div class="flex flex-wrap gap-gutter-sm pt-gutter-sm border-t border-navy-border">
-                  <a href="https://brilliantacademy.id" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-gutter-xs px-gutter-md py-2 rounded-full bg-navy-surface border border-navy-border text-label-lg font-label text-cyan-accent hover:border-cyan-accent">
-                    <span>brilliantacademy.id</span>
-                    <span class="material-symbols-outlined text-title-md" aria-hidden="true">open_in_new</span>
-                  </a>
-                  <a href="https://dilaplastikmakmur.com" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-gutter-xs px-gutter-md py-2 rounded-full bg-navy-surface border border-navy-border text-label-lg font-label text-cyan-accent hover:border-cyan-accent">
-                    <span>dilaplastikmakmur.com</span>
-                    <span class="material-symbols-outlined text-title-md" aria-hidden="true">open_in_new</span>
-                  </a>
-                  <a href="https://tobrilliantacademy.com" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-gutter-xs px-gutter-md py-2 rounded-full bg-navy-surface border border-navy-border text-label-lg font-label text-cyan-accent hover:border-cyan-accent">
-                    <span>tobrilliantacademy.com</span>
-                    <span class="material-symbols-outlined text-title-md" aria-hidden="true">open_in_new</span>
-                  </a>
-                </div>
-              </div>
-            </article>
-          </div>
-        </div>
-      </section>
-
-      <!-- Thank You / Contact CTA Section -->
-      <section id="contact" class="bg-navy-surface scroll-mt-20">
-        <div class="max-w-7xl mx-auto px-gutter-lg lg:px-page-margin py-section flex flex-col items-center text-center gap-gutter-lg">
-          <h2 class="font-display text-display-lg-mobile lg:text-display-lg text-dark-on-surface">
-            Thank <span class="text-cyan-accent">You</span>
-          </h2>
-          <p class="font-body text-body-lg text-dark-on-surface-variant max-w-prose text-pretty">
-            I hope to join and make the best contribution to your team. Reach out anytime for graphic design, video editing, or digital marketing roles.
-          </p>
-
-          <div class="flex flex-wrap items-center justify-center gap-gutter-md pt-gutter-sm">
-            <a href="mailto:pandus870@gmail.com" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded-full bg-dark-primary-container text-dark-on-primary-container font-label hover:bg-dark-primary active:scale-95 transition-transform duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-accent">
-              <span class="material-symbols-outlined text-title-md" aria-hidden="true">mail</span>
-              <span class="text-label-lg font-label">Email pandus870@gmail.com</span>
-            </a>
-
-            <a href="https://api.whatsapp.com/send/?phone=6289505651184&amp;text&amp;type=phone_number&amp;app_absent=0" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded-full bg-navy-elevated border border-navy-border text-dark-on-surface font-label hover:border-cyan-accent hover:text-cyan-accent transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-accent">
-              <span class="material-symbols-outlined text-title-md text-cyan-accent" aria-hidden="true">chat</span>
-              <span class="text-label-lg font-label">WhatsApp  : 089505651184</span>
-            </a>
-          </div>
-        </div>
-      </section>
-
-    </main>
-
-    <!-- Footer -->
-    <footer class="border-t border-navy-border bg-navy-ground">
-      <div class="max-w-7xl mx-auto px-gutter-lg lg:px-page-margin py-gutter-lg flex flex-col sm:flex-row items-center justify-between gap-gutter-md">
-        <span class="text-body-md text-dark-on-surface-variant">
-          © 2026 Pandu Satria — Creative Portfolio
-        </span>
       </div>
-    </footer>
 
-  </div>
+      <div class="row" data-row="slide2">
+        <div class="row-label"><span>Slide 2</span></div>
+        <div class="slider">
+          <button type="button" class="round-btn prev" aria-label="Slide 2 geser ke kiri"><span class="material-symbols-outlined" aria-hidden="true">chevron_left</span></button>
+          <div class="track" tabindex="0" aria-label="Slide 2"></div>
+          <button type="button" class="round-btn next" aria-label="Slide 2 geser ke kanan"><span class="material-symbols-outlined" aria-hidden="true">chevron_right</span></button>
+        </div>
+      </div>
+    </section>
+  </main>
 
-  <!-- Lightbox Modal -->
-  <div id="lightbox" class="fixed inset-0 z-50 hidden items-center justify-center bg-navy-ground/90 p-gutter-lg" role="dialog" aria-modal="true" aria-labelledby="lightbox-title">
-    <div class="max-w-5xl w-full flex flex-col gap-gutter-md rounded-lg bg-navy-elevated border border-navy-border p-gutter-lg">
-      <div class="flex items-center justify-between gap-gutter-md">
-        <h3 id="lightbox-title" class="font-headline text-headline-sm text-dark-on-surface">Preview</h3>
-        <button type="button" onclick="closeLightbox()" aria-label="Close preview" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-navy-surface border border-navy-border text-dark-on-surface hover:border-cyan-accent hover:text-cyan-accent transition-colors duration-state-change">
-          <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
-        </button>
+  <div id="lightbox" role="dialog" aria-modal="true" aria-labelledby="lb-title">
+    <div class="lb-card">
+      <div class="lb-head">
+        <h2 id="lb-title">Preview</h2>
+        <button type="button" class="round-btn" id="lb-close" aria-label="Tutup preview"><span class="material-symbols-outlined" aria-hidden="true">close</span></button>
       </div>
-      <div class="rounded overflow-hidden bg-navy-ground">
-        <img id="lightbox-img" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="" class="w-full max-h-[75vh] object-contain mx-auto">
-      </div>
+      <div class="lb-img"><img id="lb-img" alt="" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=="></div>
     </div>
   </div>
 
   <script>
-    // ===== Role rotator =====
-    document.addEventListener('DOMContentLoaded', function () {
-      var roles = document.querySelectorAll('.role-rotator .role');
-      if (!roles.length) return;
+    // ===== DAFTAR GAMBAR — ganti nama file sesuai gambar Anda; tambah/hapus baris sesuka hati =====
+    var DATA = {
+      slide1: [
+        ['merchandise/s1-01.jpg', 'Gift box hitam'],
+        ['merchandise/s1-02.jpg', 'Tote bag hitam'],
+        ['merchandise/s1-03.jpg', 'Tote bag kanvas'],
+        ['merchandise/s1-04.jpg', 'Tas belanja'],
+        ['merchandise/s1-05.jpg', 'Set tote bag'],
+        ['merchandise/s1-06.jpg', 'Kartu hitam'],
+        ['merchandise/s1-07.jpg', 'Kartu oranye'],
+        ['merchandise/s1-08.jpg', 'Pouch hitam'],
+        ['merchandise/s1-09.jpg', 'Pouch oranye'],
+        ['merchandise/s1-10.jpg', 'Tas ungu']
+      ],
+      slide2: [
+        ['merchandise/s2-01.jpg', 'Tumbler hitam'],
+        ['merchandise/s2-02.jpg', 'Tumbler biru'],
+        ['merchandise/s2-03.jpg', 'Pulpen'],
+        ['merchandise/s2-04.jpg', 'Payung lipat'],
+        ['merchandise/s2-05.jpg', 'Payung'],
+        ['merchandise/s2-06.jpg', 'Notebook oranye'],
+        ['merchandise/s2-07.jpg', 'Notebook hitam'],
+        ['merchandise/s2-08.jpg', 'Gantungan kunci 1'],
+        ['merchandise/s2-09.jpg', 'Gantungan kunci 2'],
+        ['merchandise/s2-10.jpg', 'Kotak Sego Pecel']
+      ]
+    };
 
-      var durations = [2000, 1500, 1500, 1500, 1500, 1500];
-      var current = 0;
+    // ===== Lightbox =====
+    var lb = document.getElementById('lightbox'), lbImg = document.getElementById('lb-img'), lbTitle = document.getElementById('lb-title');
+    function openLb(src, title) { lbImg.src = src; lbImg.alt = title; lbTitle.textContent = title; lb.classList.add('open'); }
+    function closeLb() { lb.classList.remove('open'); lbImg.src = 'data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=='; }
+    lb.addEventListener('click', function (e) { if (e.target === lb) closeLb(); });
+    document.getElementById('lb-close').addEventListener('click', closeLb);
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeLb(); });
 
-      function next() {
-        roles[current].classList.remove('is-active');
-        current = (current + 1) % roles.length;
-        roles[current].classList.add('is-active');
-        setTimeout(next, durations[current]);
-      }
+    // ===== Bangun slider =====
+    document.querySelectorAll('.row').forEach(function (row) {
+      var track = row.querySelector('.track');
+      var moved = false;
 
-      setTimeout(next, durations[0]);
+      DATA[row.dataset.row].forEach(function (d) {
+        var b = document.createElement('button');
+        b.type = 'button'; b.className = 'item'; b.setAttribute('aria-label', d[1]);
+        var img = new Image();
+        img.src = d[0]; img.alt = d[1]; img.loading = 'lazy'; img.draggable = false;
+        img.onerror = function () { img.remove(); var s = document.createElement('span'); s.className = 'ph'; s.textContent = d[1]; b.appendChild(s); };
+        b.appendChild(img);
+        b.addEventListener('click', function () { if (!moved) openLb(d[0], d[1]); });
+        track.appendChild(b);
+      });
+
+      // Tombol panah (juga yang di samping label pada mobile)
+      function step(dir) { track.scrollBy({ left: dir * track.clientWidth * 0.8, behavior: 'smooth' }); }
+      row.querySelectorAll('.prev').forEach(function (b) { b.addEventListener('click', function () { step(-1); }); });
+      row.querySelectorAll('.next').forEach(function (b) { b.addEventListener('click', function () { step(1); }); });
+
+      // Geser dengan drag mouse (sentuhan sudah native)
+      var down = false, startX = 0, startLeft = 0;
+      track.addEventListener('mousedown', function (e) { down = true; moved = false; startX = e.pageX; startLeft = track.scrollLeft; });
+      window.addEventListener('mousemove', function (e) {
+        if (!down) return;
+        var dx = e.pageX - startX;
+        if (Math.abs(dx) > 5) { moved = true; track.classList.add('dragging'); }
+        track.scrollLeft = startLeft - dx;
+      });
+      window.addEventListener('mouseup', function () {
+        if (!down) return; down = false; track.classList.remove('dragging');
+        setTimeout(function () { moved = false; }, 0);
+      });
     });
 
-    // ===== Toggle tema terang / gelap =====
+    // Tombol panah kanan untuk mobile (di samping label)
+    if (window.matchMedia('(max-width: 767px)').matches) {
+      document.querySelectorAll('.row-label').forEach(function (l) {
+        var row = l.closest('.row'), track = row.querySelector('.track');
+        var box = document.createElement('div'); box.style.cssText = 'display:flex;gap:8px';
+        [['chevron_left', -1], ['chevron_right', 1]].forEach(function (c) {
+          var b = document.createElement('button'); b.type = 'button'; b.className = 'round-btn';
+          b.setAttribute('aria-label', c[1] < 0 ? 'Geser ke kiri' : 'Geser ke kanan');
+          b.innerHTML = '<span class="material-symbols-outlined" aria-hidden="true">' + c[0] + '</span>';
+          b.addEventListener('click', function () { track.scrollBy({ left: c[1] * track.clientWidth * 0.8, behavior: 'smooth' }); });
+          box.appendChild(b);
+        });
+        l.appendChild(box);
+      });
+    }
+
+    // ===== Toggle tema =====
     (function () {
-      var root = document.documentElement;
-      var btn = document.getElementById('theme-toggle');
-      var icon = document.getElementById('theme-icon');
-
-      function sync() {
-        var dark = root.classList.contains('dark');
-        icon.textContent = dark ? 'light_mode' : 'dark_mode';
-        btn.setAttribute('aria-label', dark ? 'Ganti ke mode terang' : 'Ganti ke mode gelap');
-      }
-
+      var root = document.documentElement, btn = document.getElementById('theme-toggle'), icon = document.getElementById('theme-icon');
+      function sync() { icon.textContent = root.classList.contains('dark') ? 'light_mode' : 'dark_mode'; }
       btn.addEventListener('click', function () {
         var dark = root.classList.toggle('dark');
         try { localStorage.setItem('theme', dark ? 'dark' : 'light'); } catch (e) {}
         sync();
       });
-
       sync();
     })();
-
-    // ===== Category Filter Tabs =====
-    const tabs = document.querySelectorAll('.portfolio-tab');
-    const cards = document.querySelectorAll('.work-card');
-
-    tabs.forEach((tab) => {
-      tab.addEventListener('click', () => {
-        const filter = tab.getAttribute('data-filter');
-
-        tabs.forEach((t) => {
-          const isSelected = t === tab;
-          t.setAttribute('aria-selected', isSelected ? 'true' : 'false');
-          t.setAttribute('tabindex', isSelected ? '0' : '-1');
-          if (isSelected) {
-            t.classList.add('bg-dark-primary-container', 'text-dark-on-primary-container');
-            t.classList.remove('text-dark-on-surface-variant', 'hover:text-dark-on-surface');
-          } else {
-            t.classList.remove('bg-dark-primary-container', 'text-dark-on-primary-container');
-            t.classList.add('text-dark-on-surface-variant', 'hover:text-dark-on-surface');
-          }
-        });
-
-        cards.forEach((card) => {
-          const category = card.getAttribute('data-category');
-          if (filter === 'all' || category === filter) {
-            card.classList.remove('hidden');
-          } else {
-            card.classList.add('hidden');
-          }
-        });
-      });
-    });
-
-    // ===== Lightbox =====
-    const lightbox = document.getElementById('lightbox');
-    const lightboxImg = document.getElementById('lightbox-img');
-    const lightboxTitle = document.getElementById('lightbox-title');
-
-    function openLightbox(src, title) {
-      lightboxImg.src = src;
-      lightboxImg.alt = title;
-      lightboxTitle.textContent = title;
-      lightbox.classList.remove('hidden');
-      lightbox.classList.add('flex');
-    }
-
-    function closeLightbox() {
-      lightbox.classList.add('hidden');
-      lightbox.classList.remove('flex');
-      lightboxImg.src = '';
-    }
-
-    lightbox.addEventListener('click', (e) => {
-      if (e.target === lightbox) closeLightbox();
-    });
-
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && !lightbox.classList.contains('hidden')) {
-        closeLightbox();
-      }
-    });
-
-    // ===== Smooth scroll nav =====
-    const navLinks = document.querySelectorAll('header nav a[href^="#"]');
-    document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
-      anchor.addEventListener('click', (e) => {
-        const targetId = anchor.getAttribute('href');
-        if (!targetId || targetId === '#') return;
-        const targetEl = document.querySelector(targetId);
-        if (!targetEl) return;
-
-        e.preventDefault();
-        targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
-
-        navLinks.forEach((link) => {
-          const isMatch = link.getAttribute('href') === targetId;
-          link.classList.toggle('text-cyan-accent', isMatch);
-          link.classList.toggle('text-dark-on-surface-variant', !isMatch);
-        });
-      });
-    });
   </script>
-
 </body>
 </html>
